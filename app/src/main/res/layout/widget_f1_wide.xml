@@ -1,0 +1,29 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/f1_widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="18dp"
+    android:background="@drawable/f1_widget_glass">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="F1 2027  /  SEASON DASHBOARD" android:textColor="#FF9BA3B2" android:textSize="10sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="FERRARI" android:textColor="#FFE10600" android:textSize="9sp" android:textStyle="bold" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/widget_driver_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CHARLES LECLERC" android:textColor="#FFFFFFFF" android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:id="@+id/widget_driver_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="16" android:textColor="#FFFFFFFF" android:textSize="38sp" android:textStyle="bold" />
+            <TextView android:id="@+id/widget_footer" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="КАЛЕНДАРЬ СЕЗОНА 2027" android:textColor="#FF9BA3B2" android:textSize="9sp" />
+        </LinearLayout>
+        <View android:layout_width="1dp" android:layout_height="55dp" android:layout_marginHorizontal="16dp" android:background="#35FFFFFF" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ОЧКИ" android:textColor="#FF9BA3B2" android:textSize="9sp" />
+            <TextView android:id="@+id/widget_points" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="#FFFFFFFF" android:textSize="25sp" android:textStyle="bold" />
+        </LinearLayout>
+        <View android:layout_width="1dp" android:layout_height="55dp" android:layout_marginHorizontal="16dp" android:background="#35FFFFFF" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ПОЗИЦИЯ" android:textColor="#FF9BA3B2" android:textSize="9sp" />
+            <TextView android:id="@+id/widget_position" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="#FFFFFFFF" android:textSize="25sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
