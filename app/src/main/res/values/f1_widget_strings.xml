@@ -1,0 +1,4 @@
+<resources>
+    <string name="f1_compact_widget_description">Компактный виджет F1 2027 и Шарля Леклера</string>
+    <string name="f1_wide_widget_description">Большой виджет F1 2027 со статистикой пилота</string>
+</resources>
