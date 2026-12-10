@@ -52,8 +52,8 @@ fun F1App() {
                         Text("F1 2027", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Black)
                         Text("SEASON COMPANION", color = Muted, fontSize = 10.sp, letterSpacing = 2.sp)
                     }
-                    Text("●", color = Red, fontSize = 16.sp)
-                    Text("  LIVE", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text("BETA", color = Red, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                        modifier = Modifier.border(1.dp, Red, RoundedCornerShape(20.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
                 }
                 Spacer(Modifier.height(22.dp))
                 when (tab) {
@@ -94,18 +94,18 @@ fun HomeScreen() {
     LazyColumn(verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(bottom = 12.dp)) {
         item {
             GlassCard {
-                Text("СЛЕДУЮЩИЙ ЭТАП", color = Muted, fontSize = 10.sp, letterSpacing = 1.8.sp)
+                Text("КАЛЕНДАРЬ СЕЗОНА", color = Muted, fontSize = 10.sp, letterSpacing = 1.8.sp)
                 Spacer(Modifier.height(10.dp))
-                Text("BAHRAIN GRAND PRIX", color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
-                Text("12–14 МАРТА 2027 · SAKHIR", color = Muted, fontSize = 11.sp)
+                Text("СЕЗОН 2027", color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
+                Text("Ожидаем подтверждённое расписание FIA", color = Muted, fontSize = 11.sp)
                 Spacer(Modifier.height(20.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TimeUnit("ДНЕЙ", "—")
-                    TimeUnit("ЧАСОВ", "—")
-                    TimeUnit("МИНУТ", "—")
+                    TimeUnit("ДНЕЙ", "—", Modifier.weight(1f))
+                    TimeUnit("ЧАСОВ", "—", Modifier.weight(1f))
+                    TimeUnit("МИНУТ", "—", Modifier.weight(1f))
                 }
                 Spacer(Modifier.height(8.dp))
-                Text("Таймер подключится к расписанию и часовому поясу телефона.", color = Muted, fontSize = 10.sp)
+                Text("Обратный отсчёт появится после загрузки официальной даты следующей сессии.", color = Muted, fontSize = 10.sp)
             }
         }
         item {
@@ -139,8 +139,8 @@ fun HomeScreen() {
 }
 
 @Composable
-private fun TimeUnit(label: String, value: String) {
-    Column(Modifier.weight(1f).background(Color(0x30000000), RoundedCornerShape(15.dp)).padding(12.dp)) {
+private fun TimeUnit(label: String, value: String, modifier: Modifier = Modifier) {
+    Column(modifier.background(Color(0x30000000), RoundedCornerShape(15.dp)).padding(12.dp)) {
         Text(value, color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold)
         Text(label, color = Muted, fontSize = 9.sp)
     }
@@ -155,44 +155,13 @@ private fun Stat(label: String, value: String) {
 
 @Composable
 fun CalendarScreen() {
-    val races = listOf(
-        "14 МАРТА" to "Бахрейн · Сахир",
-        "21 МАРТА" to "Саудовская Аравия · Джидда",
-        "4 АПРЕЛЯ" to "Австралия · Мельбурн",
-        "11 АПРЕЛЯ" to "Япония · Сузука",
-        "18 АПРЕЛЯ" to "Китай · Шанхай",
-        "2 МАЯ" to "Майами · США",
-        "23 МАЯ" to "Канада · Монреаль",
-        "6 ИЮНЯ" to "Монако · Монте-Карло",
-        "20 ИЮНЯ" to "Португалия",
-        "4 ИЮЛЯ" to "Великобритания · Сильверстоун",
-        "11 ИЮЛЯ" to "Австрия · Шпильберг",
-        "25 ИЮЛЯ" to "Бельгия · Спа-Франкоршам",
-        "1 АВГУСТА" to "Венгрия · Будапешт",
-        "5 СЕНТЯБРЯ" to "Италия · Монца",
-        "12 СЕНТЯБРЯ" to "Испания · Мадрид",
-        "26 СЕНТЯБРЯ" to "Азербайджан · Баку",
-        "3 ОКТЯБРЯ" to "Турция · Стамбул",
-        "10 ОКТЯБРЯ" to "Сингапур · Марина-Бэй",
-        "24 ОКТЯБРЯ" to "США · Остин",
-        "31 ОКТЯБРЯ" to "Мексика · Мехико",
-        "7 НОЯБРЯ" to "Сан-Паулу · Бразилия",
-        "20 НОЯБРЯ" to "Лас-Вегас · США",
-        "5 ДЕКАБРЯ" to "Катар · Лусаил",
-        "12 ДЕКАБРЯ" to "Абу-Даби · Яс-Марина"
-    )
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 16.dp)) {
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(bottom = 16.dp)) {
         item { Text("КАЛЕНДАРЬ СЕЗОНА", color = Muted, fontSize = 11.sp, letterSpacing = 2.sp) }
-        items(races.size) { i ->
+        item {
             GlassCard {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("%02d".format(i + 1), color = Red, fontSize = 19.sp, fontWeight = FontWeight.Black)
-                    Spacer(Modifier.width(14.dp))
-                    Column {
-                        Text(races[i].second, color = Color.White, fontWeight = FontWeight.SemiBold)
-                        Text("ГОНКА · ${races[i].first} 2027", color = Muted, fontSize = 10.sp)
-                    }
-                }
+                Text("РАСПИСАНИЕ 2027", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Black)
+                Spacer(Modifier.height(8.dp))
+                Text("Даты этапов и сессий пока не загружены из подтверждённого источника. Здесь появится календарь FIA: практики, квалификации, спринты и гонки.", color = Muted, fontSize = 12.sp)
             }
         }
     }
