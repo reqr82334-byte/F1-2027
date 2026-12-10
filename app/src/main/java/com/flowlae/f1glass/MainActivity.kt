@@ -56,12 +56,13 @@ fun F1App() {
                         modifier = Modifier.border(1.dp, Red, RoundedCornerShape(20.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
                 }
                 Spacer(Modifier.height(22.dp))
-                when (tab) {
-                    0 -> HomeScreen()
-                    1 -> CalendarScreen()
-                    else -> LeclercScreen()
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    when (tab) {
+                        0 -> HomeScreen()
+                        1 -> CalendarScreen()
+                        else -> LeclercScreen()
+                    }
                 }
-                Spacer(Modifier.weight(1f))
                 NavigationBar(
                     containerColor = Color(0xB8141820),
                     modifier = Modifier.padding(bottom = 14.dp).border(1.dp, Stroke, RoundedCornerShape(24.dp))
